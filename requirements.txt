@@ -1,0 +1,6 @@
+# Core extraction (installed automatically by setup.sh)
+markitdown[pdf]>=0.1.0
+pdfplumber>=0.11.0
+
+# MCP server (required to run mcp_server.py)
+mcp>=1.0.0
