@@ -40,8 +40,8 @@ Requires PowerShell 5.1+ and Python 3.10+. Optionally uses `winget`, `choco`, or
 
 ```bash
 # 1. Create venv and install Python deps
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+uv venv .venv
+uv pip install -r requirements.txt --python .venv/bin/python3
 
 # 2. Install system tools
 brew install tesseract poppler          # macOS
@@ -132,10 +132,16 @@ If the first 3 pages yield fewer than 100 characters, the PDF is treated as imag
 pdf-skill/
 ├── pdf-extract.py          Core extraction script (no agent dependencies)
 ├── mcp_server.py           MCP server (exposes extract_pdf, fetch_and_extract_pdf)
-├── requirements.txt        Python dependencies
+├── requirements.txt        Runtime Python dependencies
+├── requirements-dev.txt    Additional dependencies for running tests
 ├── SKILL.md                Agent-agnostic LLM workflow guide
+├── TESTING.md              Testing guide
 ├── setup.sh                Unix/macOS installer
 ├── setup.ps1               Windows installer
+├── tests/
+│   ├── conftest.py         Shared pytest fixtures (PDF generation)
+│   ├── test_extract.py     Tests for pdf-extract.py
+│   └── test_mcp.py         Tests for mcp_server.py
 └── agents/
     └── claude-code/
         └── pdf.md          Claude Code global command template
@@ -146,7 +152,7 @@ pdf-skill/
 ## Requirements
 
 - Python 3.10+
-- `uv` or `pip` for Python package management
+- [`uv`](https://github.com/astral-sh/uv) for Python package management
 - macOS, Linux, or Windows
 
 Optional (installed by `setup.sh`):

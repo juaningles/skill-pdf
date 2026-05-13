@@ -121,7 +121,17 @@ if [[ "$FLAGS_CLAUDE_CODE" == "true" ]] || [[ "$FLAGS_MCP_ONLY" == "false" ]]; t
   echo "    /pdf is now available in Claude Code"
 fi
 
-# ── 5. MCP config hint ────────────────────────────────────────────────────────
+# ── 5. Validate against agentskills spec ─────────────────────────────────────
+echo ""
+echo "--> Validating skill format (agentskills spec)"
+if command -v skills-ref &>/dev/null; then
+  skills-ref validate "$REPO_DIR" && echo "    SKILL.md: valid" || echo "    Warning: validation errors above"
+else
+  echo "    (skills-ref not installed — skipping)"
+  echo "    To validate: uv tool install skills-ref && skills-ref validate ."
+fi
+
+# ── 6. MCP config hint ────────────────────────────────────────────────────────
 echo ""
 echo "--> MCP server ready"
 echo "    To register with any MCP client, add to your MCP config:"

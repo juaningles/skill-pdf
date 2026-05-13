@@ -1,0 +1,10 @@
+# Testing dependencies (not required to run the tool itself)
+
+# Test runner
+pytest>=8.0.0
+
+# Coverage reporting
+pytest-cov>=5.0.0
+
+# Programmatic PDF generation for test fixtures
+fpdf2>=2.8.0

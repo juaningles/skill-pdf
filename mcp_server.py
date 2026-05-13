@@ -25,8 +25,7 @@ EXTRACT_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pdf-e
 
 mcp = FastMCP(
     "pdf-skill",
-    version="1.0.0",
-    description="Extract text and tables from PDF files. Handles both text-based and image-based (scanned) PDFs.",
+    instructions="Extract text and tables from PDF files. Handles both text-based and image-based (scanned) PDFs.",
 )
 
 

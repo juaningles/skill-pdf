@@ -1,3 +1,10 @@
+---
+name: pdf-skill
+description: "Converts a PDF (local path or URL) into structured markdown. Handles text-based PDFs, image-based/scanned PDFs (OCR), and mixed PDFs. Outputs research-library markdown with frontmatter, section headings, preserved tables, key statistics, and source attribution. Use when a PDF needs to be read, converted, transcribed, or added to a research library."
+license: Apache-2.0
+compatibility: "Python 3.10+. System tools: tesseract (OCR), pdftotext (poppler). Install via setup.sh (macOS/Linux) or setup.ps1 (Windows)."
+---
+
 # pdf-skill: PDF → Structured Markdown
 
 Agent-agnostic skill guide. Works with any LLM that can run shell commands.
@@ -94,8 +101,8 @@ python3 pdf-extract.py → JSON
 
 | Tool | Install |
 |------|---------|
-| markitdown | `pip install "markitdown[pdf]"` |
-| pdfplumber | `pip install pdfplumber` |
+| markitdown | `uv pip install "markitdown[pdf]"` |
+| pdfplumber | `uv pip install pdfplumber` |
 | pdftotext | macOS: `brew install poppler` · Linux: `apt install poppler-utils` |
 | tesseract | macOS: `brew install tesseract` · Linux: `apt install tesseract-ocr` |
 
